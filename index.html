@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ADM Estudio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Roboto', 'Helvetica Neue', sans-serif;
+  background: #e9e4e0;
+  color: #000;
+  overflow-x: hidden;
+}
+@font-face { font-family: 'Roboto'; src: url('./fonts/Roboto-Light.ttf') format('truetype'); font-weight: 300; }
+@font-face { font-family: 'Roboto'; src: url('./fonts/Roboto-Regular.ttf') format('truetype'); font-weight: 400; }
+@font-face { font-family: 'Roboto'; src: url('./fonts/Roboto-Medium.ttf') format('truetype'); font-weight: 500; }
+@font-face { font-family: 'Roboto'; src: url('./fonts/Roboto-Bold.ttf') format('truetype'); font-weight: 700; }
+::selection { background: #000a36; color: #fff; }
+button { -webkit-tap-highlight-color: transparent; }
+</style>
+</head>
+<body>
+
+<script type="text/babel" src="Header.jsx"></script>
+<script type="text/babel" src="Footer.jsx"></script>
+<script type="text/babel" src="ProjectCard.jsx"></script>
+<script type="text/babel" src="ContactForm.jsx"></script>
+
+<script type="text/babel">
+
+/* ─── Data ──────────────────────────────────────────── */
+const PROJECTS = [
+  { title: 'PH Villaluenga',     category: 'Vivienda',     location: 'Madrid',    area: '320 m²', year: '2024' },
+  { title: 'Proyecto Suburbano', category: 'Interiorismo', location: 'Madrid',    area: '240 m²', year: '2024' },
+  { title: 'Oficina Norte',      category: 'Comercial',    location: 'Barcelona', area: '450 m²', year: '2023' },
+  { title: 'Loft Malasaña',      category: 'Vivienda',     location: 'Madrid',    area: '95 m²',  year: '2023' },
+  { title: 'Boutique Velázquez', category: 'Comercial',    location: 'Madrid',    area: '210 m²', year: '2022' },
+  { title: 'Residencia A-9',     category: 'Vivienda',     location: 'Málaga',    area: '560 m²', year: '2024' },
+];
+
+/* ─── Shared styles ─────────────────────────────────── */
+const D  = (s) => Object.assign({ fontFamily: "'DM Sans', sans-serif" }, s);
+const RB = (s) => Object.assign({ fontFamily: "'Roboto', sans-serif" }, s);
+const HEADER_H = 92; // 56px top + 36px nav
+
+/* ─── Pages ─────────────────────────────────────────── */
+
+/* HOME */
+const HomePage = ({ onNav }) => {
+  const [featIdx, setFeatIdx] = React.useState(0);
+  return (
+    <div style={{ paddingTop: HEADER_H }}>
+
+      {/* Hero — foto del equipo con overlay */}
+      <div style={{ position: 'relative', height: 'calc(100vh - 92px)', background: '#000a36', overflow: 'hidden', display: 'flex', alignItems: 'flex-end' }}>
+        {/* Team photo full-bleed */}
+        <img src="./assets/team-photo.jpg" alt="ADM Estudio" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center', opacity: 1 }} />
+        {/* Azul ADM gradient overlay */}
+        <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to top, rgba(0,10,54,0.92) 35%, rgba(0,10,54,0.5) 70%, rgba(0,10,54,0.3) 100%)' }}></div>
+
+        {/* Bottom content */}
+        <div style={{ position: 'relative', zIndex: 1, width: '100%', padding: '0 48px 52px', display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end' }}>
+          <div style={{ maxWidth: '580px' }}>
+            <div style={RB({ fontSize: '10px', fontWeight: 500, letterSpacing: '0.25em', textTransform: 'uppercase', color: '#5a6a8a', marginBottom: '16px' })}>
+              Arquitectura · Desarrollo Urbano · Paisajismo — Tucumán
+            </div>
+            <h1 style={D({ fontSize: '52px', fontWeight: 300, letterSpacing: '0.04em', textTransform: 'uppercase', color: '#fff', lineHeight: 1.05, marginBottom: '20px' })}>
+              Arte del buen construir y el disfrute cotidiano
+            </h1>
+            <p style={RB({ fontSize: '14px', fontWeight: 300, lineHeight: 1.8, color: 'rgba(255,255,255,0.45)', marginBottom: '32px', maxWidth: '460px' })}>
+              Firma de arquitectura establecida en Tucumán. Damos respuestas superadoras a las necesidades de nuestros clientes mediante metodología BIM.
+            </p>
+            <div style={{ display: 'flex', gap: '12px' }}>
+              <button onClick={() => onNav('proyectos')} style={D({
+                background: '#fff', color: '#000a36', border: 'none', cursor: 'pointer',
+                fontSize: '11px', fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase',
+                padding: '13px 32px', transition: 'opacity 200ms',
+              })} onMouseEnter={e=>e.currentTarget.style.opacity='.75'} onMouseLeave={e=>e.currentTarget.style.opacity='1'}>
+                Ver Proyectos
+              </button>
+              <button onClick={() => onNav('contacto')} style={D({
+                background: 'transparent', color: '#fff', border: '1px solid rgba(255,255,255,0.25)', cursor: 'pointer',
+                fontSize: '11px', fontWeight: 400, letterSpacing: '0.12em', textTransform: 'uppercase',
+                padding: '13px 32px', transition: 'border-color 200ms',
+              })} onMouseEnter={e=>e.currentTarget.style.borderColor='rgba(255,255,255,0.6)'} onMouseLeave={e=>e.currentTarget.style.borderColor='rgba(255,255,255,0.25)'}>
+                Solicitar Proyecto
+              </button>
+            </div>
+          </div>
+
+          {/* Scroll hint */}
+          <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '10px' }}>
+            <div style={{ width: '1px', height: '56px', background: 'rgba(255,255,255,0.15)' }}></div>
+            <span style={RB({ fontSize: '9px', letterSpacing: '0.2em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.3)', writingMode: 'vertical-rl' })}>Scroll</span>
+          </div>
+        </div>
+      </div>
+
+      {/* Featured projects strip */}
+      <div style={{ padding: '64px 48px' }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: '36px' }}>
+          <div>
+            <div style={RB({ fontSize: '10px', fontWeight: 500, letterSpacing: '0.25em', textTransform: 'uppercase', color: '#8a8a8a', marginBottom: '8px' })}>Portafolio selecto</div>
+            <h2 style={D({ fontSize: '32px', fontWeight: 400, letterSpacing: '0.06em', textTransform: 'uppercase' })}>Proyectos Destacados</h2>
+          </div>
+          <button onClick={() => onNav('proyectos')} style={D({
+            background: 'none', border: 'none', cursor: 'pointer',
+            fontSize: '11px', fontWeight: 500, letterSpacing: '0.12em', textTransform: 'uppercase',
+            color: '#5a5a5a', borderBottom: '1px solid #5a5a5a', paddingBottom: '2px',
+          })}>Ver todos →</button>
+        </div>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '2px' }}>
+          {PROJECTS.slice(0, 3).map((p, i) => (
+            <ProjectCard key={i} {...p} index={i} onClick={() => onNav('proyectos')} />
+          ))}
+        </div>
+      </div>
+
+      {/* Quiénes somos strip — navy */}
+      <div style={{ background: '#000a36', padding: '72px 48px', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '80px', alignItems: 'center' }}>
+        <div>
+          <div style={RB({ fontSize: '10px', fontWeight: 500, letterSpacing: '0.25em', textTransform: 'uppercase', color: '#3a4a6a', marginBottom: '14px' })}>Quiénes somos</div>
+          <h2 style={D({ fontSize: '36px', fontWeight: 300, letterSpacing: '0.05em', textTransform: 'uppercase', color: '#fff', lineHeight: 1.1, marginBottom: '24px' })}>
+            Respuestas superadoras para sus sueños
+          </h2>
+          <p style={RB({ fontSize: '14px', fontWeight: 300, lineHeight: 1.9, color: '#7a8ab0', marginBottom: '32px', maxWidth: '400px' })}>
+            ADM estudio proyecta como consecuencia de una factibilidad económica, una escucha activa, un pensamiento sistémico, un espíritu vanguardista y una ambición estética — velando por las prácticas del arte del buen construir.
+          </p>
+          <button onClick={() => onNav('quienes-somos')} style={D({
+            background: 'transparent', color: '#fff', border: '1px solid rgba(255,255,255,0.2)', cursor: 'pointer',
+            fontSize: '11px', fontWeight: 500, letterSpacing: '0.12em', textTransform: 'uppercase', padding: '12px 28px',
+          })}>Conocer el Estudio</button>
+        </div>
+        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '2px' }}>
+          {[['3', 'Socios'], ['BIM', 'Metodología'], ['3D·4D·5D', 'Dimensiones'], ['−40%', 'Retrabajo']].map(([v, k]) => (
+            <div key={k} style={{ background: 'rgba(255,255,255,0.03)', padding: '28px 20px', borderBottom: '1px solid rgba(255,255,255,0.05)' }}>
+              <div style={D({ fontSize: '32px', fontWeight: 300, letterSpacing: '0.02em', color: '#fff', lineHeight: 1 })}>{v}</div>
+              <div style={RB({ fontSize: '10px', fontWeight: 500, letterSpacing: '0.18em', textTransform: 'uppercase', color: '#3a4a6a', marginTop: '8px' })}>{k}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* BIM strip */}
+      <div style={{ padding: '72px 48px', background: '#fff' }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '48px' }}>
+          <div>
+            <div style={RB({ fontSize: '10px', fontWeight: 500, letterSpacing: '0.25em', textTransform: 'uppercase', color: '#8a8a8a', marginBottom: '10px' })}>Nuestra metodología</div>
+            <h2 style={D({ fontSize: '32px', fontWeight: 400, letterSpacing: '0.06em', textTransform: 'uppercase' })}>BIM — Digital Twin</h2>
+          </div>
+          <p style={RB({ fontSize: '13px', fontWeight: 400, lineHeight: 1.9, color: '#5a5a5a', maxWidth: '380px' })}>
+            Diseñamos, coordinamos y construimos con un modelo digital inteligente que reúne arquitectura, estructura e instalaciones en un único entorno colaborativo.
+          </p>
+        </div>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '2px' }}>
+          {[
+            ['3D', 'Geometría', 'Visualización completa de la estructura física del proyecto antes de construir.'],
+            ['4D', 'Tiempo', 'Secuenciación y programación de la construcción etapa por etapa.'],
+            ['5D', 'Costos', 'Presupuesto y estimación de costos integrados al modelo.'],
+          ].map(([dim, title, desc]) => (
+            <div key={dim} style={{ background: '#e9e4e0', padding: '36px 28px' }}>
+              <div style={D({ fontSize: '40px', fontWeight: 200, color: '#bdbdba', lineHeight: 1, marginBottom: '16px' })}>{dim}</div>
+              <div style={D({ fontSize: '16px', fontWeight: 500, letterSpacing: '0.06em', textTransform: 'uppercase', marginBottom: '12px' })}>{title}</div>
+              <p style={RB({ fontSize: '13px', fontWeight: 400, lineHeight: 1.8, color: '#5a5a5a' })}>{desc}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <ADMFooter />
+    </div>
+  );
+};
+
+/* PROJECTS */
+const FILTERS = ['Todos', 'Vivienda', 'Interiorismo', 'Comercial'];
+
+const ProjectsPage = ({ onSelect }) => {
+  const [filter, setFilter] = React.useState('Todos');
+  const filtered = filter === 'Todos' ? PROJECTS : PROJECTS.filter(p => p.category === filter);
+  return (
+    <div style={{ paddingTop: HEADER_H, minHeight: '100vh' }}>
+      <div style={{ padding: '52px 48px 32px' }}>
+        <div style={RB({ fontSize: '10px', fontWeight: 500, letterSpacing: '0.25em', textTransform: 'uppercase', color: '#8a8a8a', marginBottom: '10px' })}>Portafolio</div>
+        <h1 style={D({ fontSize: '44px', fontWeight: 400, letterSpacing: '0.06em', textTransform: 'uppercase', marginBottom: '0' })}>Proyectos</h1>
+      </div>
+
+      {/* Filters */}
+      <div style={{ padding: '0 48px 28px', display: 'flex', gap: '0', borderBottom: '1px solid rgba(0,0,0,0.1)' }}>
+        {FILTERS.map(f => (
+          <button key={f} onClick={() => setFilter(f)} style={D({
+            background: filter === f ? '#000' : 'transparent',
+            color: filter === f ? '#fff' : '#8a8a8a',
+            border: 'none', cursor: 'pointer',
+            fontSize: '11px', fontWeight: 500, letterSpacing: '0.1em', textTransform: 'uppercase',
+            padding: '8px 20px', transition: 'all 200ms',
+          })}>{f}</button>
+        ))}
+      </div>
+
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '2px', background: 'rgba(0,0,0,0.06)', margin: '2px 0' }}>
+        {filtered.map((p, i) => (
+          <div key={i} style={{ background: '#e9e4e0' }}>
+            <ProjectCard {...p} index={i} onClick={() => onSelect(p)} />
+          </div>
+        ))}
+      </div>
+      <ADMFooter />
+    </div>
+  );
+};
+
+/* PROJECT DETAIL */
+const ProjectDetail = ({ project, onBack }) => (
+  <div style={{ paddingTop: HEADER_H, minHeight: '100vh' }}>
+    <div style={{ padding: '44px 48px 0' }}>
+      <button onClick={onBack} style={D({
+        background: 'none', border: 'none', cursor: 'pointer',
+        fontSize: '11px', fontWeight: 500, letterSpacing: '0.12em', textTransform: 'uppercase',
+        color: '#8a8a8a', marginBottom: '28px', display: 'block',
+      })}>← Proyectos</button>
+      <div style={RB({ fontSize: '10px', fontWeight: 500, letterSpacing: '0.2em', textTransform: 'uppercase', color: '#8a8a8a', marginBottom: '10px' })}>
+        {project.category} · {project.location}
+      </div>
+      <h1 style={D({ fontSize: '56px', fontWeight: 300, letterSpacing: '0.05em', textTransform: 'uppercase', marginBottom: '44px', lineHeight: 1 })}>
+        {project.title}
+      </h1>
+    </div>
+
+    {/* Hero image */}
+    <div style={{ height: '460px', background: '#dddddd', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '56px' }}>
+      <span style={RB({ fontSize: '11px', letterSpacing: '0.15em', textTransform: 'uppercase', color: '#bdbdba' })}>Fotografía principal</span>
+    </div>
+
+    <div style={{ padding: '0 48px 80px', display: 'grid', gridTemplateColumns: '2fr 1fr', gap: '80px', alignItems: 'start' }}>
+      <div>
+        <p style={RB({ fontSize: '17px', fontWeight: 300, lineHeight: 1.8, color: '#2a2a2a', marginBottom: '24px' })}>
+          El proyecto responde a la necesidad de crear un espacio habitable que dialogue con la luz natural y los materiales del entorno, sin renunciar a una estética contemporánea y depurada.
+        </p>
+        <p style={RB({ fontSize: '14px', fontWeight: 400, lineHeight: 1.9, color: '#5a5a5a' })}>
+          La intervención se articula en torno a una secuencia de espacios abiertos que fluyen entre sí. Los acabados — piedra natural, madera y acero lacado — definen el carácter material del proyecto.
+        </p>
+        {/* Second image placeholder */}
+        <div style={{ height: '320px', background: '#e9e4e0', border: '1px solid rgba(0,0,0,0.06)', marginTop: '40px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+          <span style={RB({ fontSize: '10px', letterSpacing: '0.15em', textTransform: 'uppercase', color: '#bdbdba' })}>Imagen detalle</span>
+        </div>
+      </div>
+      <div style={{ position: 'sticky', top: HEADER_H + 24 }}>
+        {[['Superficie', project.area], ['Año', project.year], ['Ubicación', project.location], ['Tipología', project.category], ['Estado', 'Completado']].map(([k, v]) => (
+          <div key={k} style={{ borderBottom: '1px solid rgba(0,0,0,0.08)', paddingBottom: '18px', marginBottom: '18px' }}>
+            <div style={RB({ fontSize: '10px', fontWeight: 500, letterSpacing: '0.15em', textTransform: 'uppercase', color: '#aaa', marginBottom: '5px' })}>{k}</div>
+            <div style={D({ fontSize: '15px', fontWeight: 400, letterSpacing: '0.03em' })}>{v}</div>
+          </div>
+        ))}
+      </div>
+    </div>
+    <ADMFooter />
+  </div>
+);
+
+/* ORIGEN (About) */
+const TEAM = [
+  {
+    name: 'Diego Helguera',
+    role: 'Arquitecto',
+    bio: 'Recibido de la Facultad de Arquitectura y Urbanismo de la UNT. Perfil dirigido a lo comercial con experiencia en documentación residencial, dirección técnica de obra y coordinación internacional en South East Rails (USA). Integró el estudio Becker en Buenos Aires. Cree en una arquitectura con mirada urbana, económicamente factible y estéticamente sensible.',
+  },
+  {
+    name: 'Ignacio Terán',
+    role: 'Arquitecto — Máster BIM Management',
+    bio: 'Recibido de la Facultad de Arquitectura y Urbanismo de la UNT. Máster en BIM Management por la Universidad Católica de Murcia (España). Experiencia en Estudio Malva y Amarilla Ingeniería en Buenos Aires y Miami. Especialista en entornos colaborativos BIM para edificios en altura.',
+  },
+  {
+    name: 'Luz Helguera',
+    role: 'Arquitecta',
+    bio: 'Recibida de la Facultad de Arquitectura y Urbanismo de la UNT. Base técnica en documentación arquitectónica y sólida experiencia en administración y gestión inmobiliaria. Aporta la mirada ejecutiva y metodológica que articula el equipo.',
+  },
+];
+
+const QuienesSomosPage = () => (
+  <div style={{ paddingTop: HEADER_H, minHeight: '100vh' }}>
+    {/* Split hero */}
+    <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', minHeight: '65vh' }}>
+      <div style={{ background: '#000a36', padding: '80px 64px', display: 'flex', flexDirection: 'column', justifyContent: 'flex-end' }}>
+        <div style={RB({ fontSize: '10px', fontWeight: 500, letterSpacing: '0.25em', textTransform: 'uppercase', color: '#3a4a6a', marginBottom: '16px' })}>Quiénes Somos · Tucumán, Argentina</div>
+        <h1 style={D({ fontSize: '44px', fontWeight: 300, letterSpacing: '0.04em', textTransform: 'uppercase', color: '#fff', lineHeight: 1.1, marginBottom: '28px' })}>
+          Helguera · Terán · Helguera
+        </h1>
+        <p style={RB({ fontSize: '14px', fontWeight: 300, lineHeight: 1.9, color: '#7a8ab0', maxWidth: '380px' })}>
+          ADM estudio es una firma de arquitectura establecida en Tucumán que nace con el objetivo de dar respuestas superadoras a las necesidades y sueños de sus clientes en los campos de la arquitectura, el desarrollo urbano y el paisajismo.
+        </p>
+      </div>
+      <div style={{ overflow: 'hidden' }}>
+        <img src="./assets/studio-photo.jpg" alt="ADM Estudio — Estudio" style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center', display: 'block' }} />
+      </div>
+    </div>
+
+    {/* Philosophy */}
+    <div style={{ background: '#fff', padding: '64px 48px', borderBottom: '1px solid rgba(0,0,0,0.06)' }}>
+      <div style={RB({ fontSize: '10px', fontWeight: 500, letterSpacing: '0.25em', textTransform: 'uppercase', color: '#8a8a8a', marginBottom: '20px' })}>Filosofía</div>
+      <p style={D({ fontSize: '22px', fontWeight: 300, letterSpacing: '0.04em', lineHeight: 1.6, color: '#000', maxWidth: '760px' })}>
+        "Proyectamos como consecuencia de una factibilidad económica, una escucha activa, un pensamiento sistémico, un espíritu vanguardista, un legado tradicional y una ambición estética."
+      </p>
+    </div>
+
+    {/* Team */}
+    <div style={{ padding: '64px 48px' }}>
+      <div style={RB({ fontSize: '10px', fontWeight: 500, letterSpacing: '0.25em', textTransform: 'uppercase', color: '#8a8a8a', marginBottom: '36px' })}>Nuestro Equipo</div>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '2px' }}>
+        {TEAM.map((m, i) => (
+          <div key={m.name} style={{ background: i === 1 ? '#000a36' : '#fff', padding: '36px 28px' }}>
+            <div style={{ width: '100%', height: '200px', background: i === 1 ? '#001364' : '#e9e4e0', marginBottom: '24px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+              <span style={RB({ fontSize: '10px', letterSpacing: '0.12em', textTransform: 'uppercase', color: i === 1 ? '#3a4a6a' : '#bdbdba' })}>Retrato</span>
+            </div>
+            <div style={D({ fontSize: '17px', fontWeight: 500, letterSpacing: '0.04em', textTransform: 'uppercase', color: i === 1 ? '#fff' : '#000', marginBottom: '4px' })}>{m.name}</div>
+            <div style={RB({ fontSize: '10px', fontWeight: 500, letterSpacing: '0.12em', textTransform: 'uppercase', color: i === 1 ? '#3a4a6a' : '#8a8a8a', marginBottom: '14px' })}>{m.role}</div>
+            <p style={RB({ fontSize: '12px', fontWeight: 400, lineHeight: 1.8, color: i === 1 ? '#7a8ab0' : '#5a5a5a' })}>{m.bio}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+    <ADMFooter />
+  </div>
+);
+
+/* ATELIER */
+const MetodologiaPage = () => (
+  <div style={{ paddingTop: HEADER_H, minHeight: '100vh' }}>
+    <div style={{ padding: '64px 48px 40px', borderBottom: '1px solid rgba(0,0,0,0.08)' }}>
+      <div style={RB({ fontSize: '10px', fontWeight: 500, letterSpacing: '0.25em', textTransform: 'uppercase', color: '#8a8a8a', marginBottom: '10px' })}>Proceso · Metodología BIM</div>
+      <h1 style={D({ fontSize: '44px', fontWeight: 400, letterSpacing: '0.06em', textTransform: 'uppercase' })}>Metodología</h1>
+    </div>
+
+    {/* Process steps */}
+    <div style={{ padding: '56px 48px 0' }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '2px' }}>
+        {[
+          ['01', 'Diagnóstico',  'Análisis del programa, el lugar y las necesidades del cliente mediante escucha activa.'],
+          ['02', 'Concepto',     'Definición de la estrategia espacial y modelado conceptual en entorno 3D-BIM.'],
+          ['03', 'Desarrollo',   'Coordinación BIM de arquitectura, estructura e instalaciones. Detección temprana de interferencias.'],
+          ['04', 'Obra',         'Entrega de modelos ejecutivos y acompañamiento en obra. Menos cambios, más control.'],
+        ].map(([n, t, d]) => (
+          <div key={n} style={{ background: '#fff', padding: '32px 24px' }}>
+            <div style={D({ fontSize: '36px', fontWeight: 200, color: '#e9e4e0', marginBottom: '16px', lineHeight: 1 })}>{n}</div>
+            <div style={D({ fontSize: '15px', fontWeight: 500, letterSpacing: '0.06em', textTransform: 'uppercase', marginBottom: '12px' })}>{t}</div>
+            <p style={RB({ fontSize: '12px', fontWeight: 400, lineHeight: 1.8, color: '#5a5a5a' })}>{d}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    {/* BIM advantages */}
+    <div style={{ padding: '56px 48px', background: '#000a36' }}>
+      <div style={RB({ fontSize: '10px', fontWeight: 500, letterSpacing: '0.25em', textTransform: 'uppercase', color: '#3a4a6a', marginBottom: '36px' })}>Ventajas Clave</div>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '2px' }}>
+        {[
+          ['Reducción de errores', 'Menos conflictos detectados en obra gracias a la coordinación digital previa.'],
+          ['−40% retrabajo', 'Disminución aproximada del 40% en retrabajo mediante mejor planificación.'],
+          ['Ahorro en tiempo y costo', 'Mejor coordinación entre arquitectura, estructura e instalaciones desde etapa inicial.'],
+          ['Mayor claridad para el cliente', 'Visualización 3D, simulaciones, cuantificación y planificación comprensible.'],
+        ].map(([t, d]) => (
+          <div key={t} style={{ background: 'rgba(255,255,255,0.03)', padding: '28px 24px', borderBottom: '1px solid rgba(255,255,255,0.04)' }}>
+            <div style={D({ fontSize: '15px', fontWeight: 500, letterSpacing: '0.04em', textTransform: 'uppercase', color: '#fff', marginBottom: '10px' })}>{t}</div>
+            <p style={RB({ fontSize: '12px', fontWeight: 300, lineHeight: 1.8, color: '#7a8ab0' })}>{d}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+    <ADMFooter />
+  </div>
+);
+
+/* CONTACTO */
+const ContactoPage = () => (
+  <div style={{ paddingTop: HEADER_H, minHeight: '100vh' }}>
+    <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', minHeight: `calc(100vh - ${HEADER_H}px)` }}>
+      {/* Form */}
+      <div style={{ background: '#e9e4e0', padding: '72px 56px', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
+        <div style={RB({ fontSize: '10px', fontWeight: 500, letterSpacing: '0.25em', textTransform: 'uppercase', color: '#8a8a8a', marginBottom: '14px' })}>Hablemos</div>
+        <h1 style={D({ fontSize: '36px', fontWeight: 400, letterSpacing: '0.05em', textTransform: 'uppercase', lineHeight: 1.1, marginBottom: '40px' })}>
+          Cuéntanos tu proyecto
+        </h1>
+        <ContactForm />
+      </div>
+      {/* Info */}
+      <div style={{ background: '#000a36', padding: '72px 56px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
+        <div>
+          <div style={D({ fontSize: '10px', fontWeight: 500, letterSpacing: '0.2em', textTransform: 'uppercase', color: '#3a4a6a', marginBottom: '36px' })}>Contacto Directo</div>
+          {[['Email', 'estudio@admestudio.com'], ['Teléfono', '+54 381 000 0000'], ['Dirección', 'Tucumán, Argentina']].map(([k, v]) => (
+            <div key={k} style={{ marginBottom: '32px' }}>
+              <div style={RB({ fontSize: '10px', fontWeight: 500, letterSpacing: '0.15em', textTransform: 'uppercase', color: '#3a4a6a', marginBottom: '6px' })}>{k}</div>
+              <div style={D({ fontSize: '16px', fontWeight: 300, color: '#fff', letterSpacing: '0.03em' })}>{v}</div>
+            </div>
+          ))}
+        </div>
+        {/* Accent line */}
+        <div>
+          <div style={{ height: '2px', width: '40px', background: '#2550ff', marginBottom: '28px' }}></div>
+          <div style={{ display: 'flex', gap: '24px' }}>
+            {["Instagram", 'LinkedIn', 'Behance'].map(s => (
+              <span key={s} style={D({ fontSize: '10px', fontWeight: 500, letterSpacing: '0.15em', textTransform: 'uppercase', color: '#3a4a6a', cursor: 'pointer' })}>{s}</span>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+);
+
+/* ─── App Shell ──────────────────────────────────────── */
+const App = () => {
+  const [page, setPage]       = React.useState('inicio');
+  const [project, setProject] = React.useState(null);
+  const [menuOpen, setMenu]   = React.useState(false);
+
+  const nav = (dest) => {
+    setProject(null);
+    setPage(dest);
+    setMenu(false);
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  };
+
+  return (
+    <div>
+      <ADMHeader currentPage={page} onNav={nav} menuOpen={menuOpen} onMenuToggle={() => setMenu(v => !v)} />
+
+      {page === 'inicio'   && <HomePage onNav={nav} />}
+      {page === 'proyectos' && !project && <ProjectsPage onSelect={p => { setProject(p); setPage('detalle'); }} />}
+      {page === 'detalle'   && project  && <ProjectDetail project={project} onBack={() => { setProject(null); setPage('proyectos'); }} />}
+      {page === 'quienes-somos'   && <QuienesSomosPage />}
+      {page === 'metodologia'  && <MetodologiaPage />}
+      {page === 'contacto' && <ContactoPage />}
+    </div>
+  );
+};
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+
+<div id="root"></div>
+</body>
+</html>
